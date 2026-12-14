@@ -4,274 +4,335 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Tachkila — composez votre onze de départ, glissez vos joueurs sur le terrain et partagez votre composition.">
+    <title>Tachkila · Composition d'équipe</title>
 
-    <title>TACHKILA</title>
-
+    <link rel="icon" type="image/svg+xml" href="logo/tachkila-mark.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="style.css">
     <script src="index.js" defer></script>
 </head>
 
-<body class="bg-black border border-red-500 rounded p-2 md:p-5 text-red-50 min-h-screen flex flex-col font-sans gap-3">
+<body class="min-h-dvh bg-black text-white antialiased">
+    <div class="app-root mx-auto flex min-h-dvh w-full max-w-[1720px] flex-col gap-3 p-3 md:gap-4 md:p-5 xl:h-dvh xl:min-h-0 xl:overflow-hidden">
 
-    <!-- HEADER -->
+        <!-- HEADER -->
+        <header class="panel header shrink-0">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
 
-    <header class="bg-black border border-red-500 rounded p-2 md:p-5 flex items-center justify-between gap-2">
+                <div class="flex min-w-0 items-center gap-3">
+                    <span class="logo-mark" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#logo-grad)" />
+                            <path d="M14 15.5h20M24 15.5V33" stroke="#0a0a0a" stroke-width="5.5" stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="logo-grad" x1="8" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#cef81b" />
+                                    <stop offset="1" stop-color="#9fbf14" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </span>
+                    <div class="min-w-0 leading-none">
+                        <p class="wordmark">Tachkila</p>
+                        <p class="wordmark-sub">Team builder</p>
+                    </div>
+                </div>
 
-        <div class="flex items-center gap-2 md:gap-3 min-w-0">
-            <h1 class="text-lg md:text-xl font-bold">TACHKILA</h1>
-        </div>
+                <div class="hidden h-9 w-px shrink-0 bg-white/10 sm:block"></div>
 
-        <span class="text-xs md:text-sm text-[#cbd5e1] text-right">
-            Formation 4-4-2
-        </span>
+                <div class="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center">
+                    <div class="team-name-wrap min-w-0 flex-1">
+                        <label for="team-name" class="sr-only">Nom de l'équipe</label>
+                        <input id="team-name" class="team-name" type="text" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Mon équipe" value="Mon équipe">
+                        <svg class="team-name-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M12 20h9" stroke-linecap="round" />
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
 
-    </header>
+                    <div class="select-wrap shrink-0 sm:w-[190px]">
+                        <label for="formation-select" class="sr-only">Formation tactique</label>
+                        <select id="formation-select" class="select">
+                            <option value="4-4-2">4-4-2 · Classique</option>
+                            <option value="4-3-3">4-3-3 · Offensif</option>
+                            <option value="4-2-3-1">4-2-3-1 · Équilibré</option>
+                            <option value="3-5-2">3-5-2 · Pressing</option>
+                            <option value="5-3-2">5-3-2 · Défensif</option>
+                            <option value="4-1-4-1">4-1-4-1 · Contrôle</option>
+                        </select>
+                    </div>
+                </div>
 
-    <!-- SIDEBAR ET TERRAIN -->
+                <div class="ml-auto flex items-center gap-2">
+                    <button type="button" id="share-btn" class="btn-icon" title="Copier le lien de partage" aria-label="Copier le lien de partage">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.07 0l1.8-1.8a5 5 0 0 0-7.07-7.07L10.4 5.5" stroke-linecap="round" />
+                            <path d="M14 11a5 5 0 0 0-7.07 0l-1.8 1.8a5 5 0 0 0 7.07 7.07l1.4-1.37" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <button type="button" id="export-btn" class="btn-icon" title="Télécharger la composition en image" aria-label="Télécharger la composition en image">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <button type="button" id="ouvrir" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+                        </svg>
+                        <span class="hidden sm:inline">Ajouter un joueur</span>
+                        <span class="sm:hidden">Ajouter</span>
+                    </button>
+                </div>
 
-    <div class="flex flex-1 flex-col md:flex-row min-h-0 md:h-[calc(100vh-120px)] md:overflow-hidden gap-3">
+            </div>
+        </header>
 
-        <!-- SIDEBAR -->
+        <!-- CONTENU -->
+        <div class="grid min-h-0 flex-1 grid-cols-1 gap-3 md:gap-4 xl:grid-cols-[minmax(0,1fr)_370px]">
 
-        <aside class="w-full md:w-[250px] md:min-w-[250px] md:shrink-0 md:h-full md:overflow-y-auto overflow-x-hidden bg-black border border-red-500 rounded p-2 md:p-5 flex flex-col gap-3">
+            <!-- TERRAIN + BANC -->
+            <main class="flex min-h-0 flex-col gap-3 md:gap-4">
 
-            <button
-                type="button"
-                id="ouvrir"
-                class="w-full bg-black border border-red-500 rounded p-2 md:p-3 hover:bg-red-950 text-white font-semibold text-xs md:text-sm">
+                <section class="panel pitch-shell flex min-h-0 flex-1 flex-col overflow-hidden">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-white/[0.06] px-3 py-2.5 sm:px-4">
+                        <div class="flex items-center gap-2">
+                            <span class="live-dot" aria-hidden="true"></span>
+                            <span id="pitch-formation" class="formation-badge">4-4-2 · Classique</span>
+                        </div>
+                        <span class="hidden h-4 w-px bg-white/10 sm:block"></span>
+                        <p class="text-[11px] font-medium text-neutral-400 sm:text-xs">
+                            <span id="pitch-starters" class="font-semibold text-white">0/11</span> titulaires
+                        </p>
 
-                + Ajouter un joueur
+                        <div class="pitch-legend hidden sm:flex" aria-hidden="true">
+                            <span><i class="legend-dot" style="--role:#cef81b"></i>GB</span>
+                            <span><i class="legend-dot" style="--role:#ffffff"></i>DEF</span>
+                            <span><i class="legend-dot" style="--role:#c9c9c9"></i>MIL</span>
+                            <span><i class="legend-dot" style="--role:#8f8f8f"></i>ATT</span>
+                        </div>
 
-            </button>
+                        <div class="ml-auto flex items-center gap-1.5">
+                            <button type="button" id="auto-btn" class="btn btn-ghost btn-sm" title="Composer automatiquement le meilleur onze">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" stroke-linejoin="round" />
+                                    <path d="M18.5 15.5 19.4 18l2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z" stroke-linejoin="round" />
+                                </svg>
+                                <span class="hidden sm:inline">Auto</span>
+                            </button>
+                            <button type="button" id="vider" class="btn btn-ghost btn-sm" title="Renvoyer tous les joueurs sur le banc">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span class="hidden sm:inline">Vider</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="selection-hint" class="selection-hint" hidden>
+                        <span class="hint-dot" aria-hidden="true"></span>
+                        <p class="min-w-0 flex-1 truncate">
+                            <strong id="hint-name" class="font-semibold text-[#cef81b]"></strong>
+                            <span id="hint-copy">sélectionné · choisissez une position sur le terrain.</span>
+                        </p>
+                        <button type="button" id="hint-cancel" class="hint-cancel">Annuler</button>
+                    </div>
+
+                    <div class="pitch-wrap">
+                        <aside id="pitch-rail-left" class="pitch-rail pitch-rail-left" aria-label="Onze de départ">
+                            <div class="rail-head">
+                                <span>XI de départ</span>
+                                <span id="rail-xi" class="rail-count">0/11</span>
+                            </div>
+                            <div id="rail-lineup" class="rail-lineup scroll-area"></div>
+                        </aside>
+
+                        <div id="pitch" class="pitch" aria-label="Terrain de football">
+                            <!-- Généré par index.js -->
+                        </div>
+
+                        <aside id="pitch-rail-right" class="pitch-rail pitch-rail-right" aria-label="Équilibre de l'équipe">
+                            <div class="rail-head">
+                                <span>Équilibre</span>
+                                <span class="rail-dot" aria-hidden="true"></span>
+                            </div>
+                            <div id="rail-balance" class="rail-balance"></div>
+                            <div id="rail-tip" class="rail-tip"></div>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- BANC -->
+                <section class="panel bench-panel shrink-0 overflow-hidden" data-drop-bench>
+                    <div class="flex items-center gap-2 px-3 pb-1 pt-2.5 sm:px-4">
+                        <h2 class="section-title">Banc de touche</h2>
+                        <span id="bench-count" class="count-badge">0</span>
+                        <p class="ml-auto hidden text-[11px] text-neutral-500 sm:block">Glissez un joueur sur le terrain</p>
+                    </div>
+                    <div id="bench-list" class="bench-list scroll-area" data-drop-bench></div>
+                </section>
+
+            </main>
 
             <!-- EFFECTIF -->
-
-            <div class="bg-black border border-red-500 rounded p-2 md:p-3 flex justify-between items-center gap-2 text-xs font-semibold">
-
-                <h2 class="bg-black border border-red-500 rounded p-2">
-                    Effectif
-                </h2>
-
-                <span
-                    id="nombre-joueurs"
-                    class="bg-black border border-red-500 rounded p-2 text-white">
-
-                    1 joueur(s)
-
-                </span>
-
-            </div>
-
-            <p class="bg-black border border-red-500 rounded p-2 md:p-3 text-xs text-[#94a3b8]">
-                Cliquez sur un joueur placé pour voir sa case sur le terrain.
-            </p>
-
-            <!-- LISTE DES JOUEURS -->
-
-            <div id="liste-joueurs" class="flex flex-col gap-2">
-
-                <div class="bg-black border border-red-500 rounded p-2 md:p-3 overflow-hidden">
-
-                    <div class="flex flex-wrap justify-between items-center gap-2 p-1 md:p-2">
-
-                        <!-- INFORMATIONS DU JOUEUR -->
-
-                        <div class="bg-black border border-red-500 rounded p-2 min-w-0">
-
-                            <strong class="text-sm text-[#cbd5e1]">
-                                Nom du joueur
-                            </strong>
-
-                            <p class="text-xs text-amber-500">
-                                Gardien
-                            </p>
-
-                        </div>
-
-                        <!-- BOUTONS -->
-
-                        <div class="flex flex-wrap gap-2">
-
-                            <button
-                                type="button"
-                                class="bg-black border border-red-500 rounded p-2 text-xs text-blue-400 hover:bg-red-950">
-                                Modifier
-                            </button>
-
-                            <button
-                                type="button"
-                                class="bg-black border border-red-500 rounded p-2 text-xs text-white hover:bg-red-950">
-                                Supprimer
-                            </button>
-
-                        </div>
-
+            <aside class="panel flex min-h-0 flex-col overflow-hidden">
+                <div class="shrink-0 border-b border-white/[0.06] px-3 pb-3 pt-3 sm:px-4">
+                    <div class="mb-3 flex items-center gap-2">
+                        <h2 class="section-title">Effectif</h2>
+                        <span id="squad-count" class="count-badge">0</span>
+                        <button type="button" id="reset-squad" class="ml-auto text-[11px] font-medium text-neutral-500 transition hover:text-white" title="Supprimer tous les joueurs">Réinitialiser</button>
                     </div>
 
-                    <!-- POSITION DU JOUEUR -->
-
-                    <div class="bg-black border border-red-500 rounded p-2 mt-2">
-
-                        <label class="block text-xs text-[#cbd5e1] mb-2">
-                            Position sur le terrain
-                        </label>
-
-                        <select class="w-full bg-black border border-red-500 rounded p-2 text-white text-xs">
-
-                            <option value="">Sur le banc</option>
-                            <option value="GB">GB - Gardien</option>
-                            <option value="DG">DG - Défenseur gauche</option>
-                            <option value="DC1">DC - Défenseur central 1</option>
-                            <option value="DC2">DC - Défenseur central 2</option>
-                            <option value="DD">DD - Défenseur droit</option>
-                            <option value="MG">MG - Milieu gauche</option>
-                            <option value="MC1">MC - Milieu central 1</option>
-                            <option value="MC2">MC - Milieu central 2</option>
-                            <option value="MD">MD - Milieu droit</option>
-                            <option value="BU1">BU - Buteur 1</option>
-                            <option value="BU2">BU - Buteur 2</option>
-
-                        </select>
-
+                    <div class="search-wrap">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m20 20-3.2-3.2" stroke-linecap="round" />
+                        </svg>
+                        <label for="search" class="sr-only">Rechercher un joueur</label>
+                        <input id="search" type="text" class="search-input" placeholder="Rechercher un joueur, un numéro…" autocomplete="off" spellcheck="false">
+                        <button type="button" id="search-clear" class="search-clear" aria-label="Effacer la recherche" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <kbd class="search-kbd">⌘K</kbd>
                     </div>
 
+                    <div class="mt-3 grid grid-cols-3 gap-2">
+                        <div class="stat">
+                            <span id="stat-total" class="stat-value">0</span>
+                            <span class="stat-label">Effectif</span>
+                        </div>
+                        <div class="stat">
+                            <span id="stat-starters" class="stat-value">0</span>
+                            <span class="stat-label">Titulaires</span>
+                        </div>
+                        <div class="stat">
+                            <span id="stat-bench" class="stat-value">0</span>
+                            <span class="stat-label">Banc</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <div class="mb-1.5 flex items-center justify-between">
+                            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">Onze de départ</span>
+                            <span id="xi-label" class="font-display text-sm tracking-wide text-[#cef81b]">0/11</span>
+                        </div>
+                        <div id="xi-track" class="xi-track" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
                 </div>
 
-            </div>
+                <div id="liste-joueurs" class="squad-list scroll-area" aria-live="polite"></div>
 
-        </aside>
-
-        <!-- TERRAIN -->
-
-        <main class="bg-black border border-red-500 rounded p-2 md:p-5 flex-1 min-w-0 overflow-auto">
-
-            <div id="message-position" hidden></div>
-            <div id="message-post" hidden></div>
-
-            <div class="terrain">
-
-                <div class="Gardien">
-                    <h3>Gardien</h3>
+                <div class="shrink-0 border-t border-white/[0.06] px-3 py-2 sm:px-4">
+                    <p class="text-[10.5px] leading-relaxed text-neutral-500">
+                        Glissez un joueur sur le terrain, ou touchez un joueur puis une position.
+                    </p>
                 </div>
-
-                <div class="Défenseur-gauche">
-                    <h3>Défenseur gauche</h3>
-                </div>
-
-                <div class="Défenseur-central-1">
-                    <h3>Défenseur central 1</h3>
-                </div>
-
-                <div class="Défenseur-central-2">
-                    <h3>Défenseur central 2</h3>
-                </div>
-
-                <div class="Défenseur-droit">
-                    <h3>Défenseur droit</h3>
-                </div>
-
-                <div class="Milieu-gauche">
-                    <h3>Milieu gauche</h3>
-                </div>
-
-                <div class="Milieu-central-1">
-                    <h3>Milieu central 1</h3>
-                </div>
-
-                <div class="Milieu-central-2">
-                    <h3>Milieu central 2</h3>
-                </div>
-
-                <div class="Milieu-droit">
-                    <h3>Milieu droit</h3>
-                </div>
-
-                <div class="Buteur-1">
-                    <h3>Buteur 1</h3>
-                </div>
-
-                <div class="Buteur-2">
-                    <h3>Buteur 2</h3>
-                </div>
-
-            </div>
-
-        </main>
-
-    </div>
-
-    <!-- MODAL -->
-
-    <div id="modal" hidden class="modal">
-
-        <div class="modal-contenu">
-
-            <div class="modal-header">
-
-                <h2>Ajouter un joueur</h2>
-
-                <button
-                    type="button"
-                    id="fermer"
-                    class="fermer">
-                    x
-                </button>
-
-            </div>
-
-            <!-- FORMULAIRE -->
-
-            <form id="form-joueur">
-
-                <div class="groupe-champ">
-                    <label for="nom">Nom complet :</label>
-                    <input type="text" id="nom" name="nom" required>
-                </div>
-
-                <div class="groupe-champ">
-                    <label for="poste">Poste :</label>
-
-                    <select id="poste" name="poste" required>
-                        <option value="">Choisir un poste</option>
-                        <option value="GB">Gardien</option>
-                        <option value="DEF">Défenseur</option>
-                        <option value="MIL">Milieu</option>
-                        <option value="ATT">Attaquant</option>
-                    </select>
-                </div>
-
-                <div class="groupe-champ">
-                    <label for="numero">Numéro :</label>
-
-                    <input
-                        type="number"
-                        id="numero"
-                        name="numero"
-                        min="1"
-                        max="99"
-                        required>
-                </div>
-
-                <!-- BOUTONS -->
-
-                <div class="modal-boutons">
-
-                    <button type="submit" class="btn-ajouter">
-                        Ajouter
-                    </button>
-
-                    <button type="button" id="annuler" class="btn-annuler">
-                        Annuler
-                    </button>
-
-                </div>
-
-            </form>
+            </aside>
 
         </div>
 
+        <footer class="footer shrink-0">
+            <p class="footer-brand">
+                <span class="text-[#cef81b]">Tachkila</span> · composez, glissez, partagez.
+            </p>
+            <p class="footer-hint hidden md:block">
+                <kbd>⌘K</kbd> rechercher <span class="footer-sep">·</span> <kbd>Échap</kbd> annuler
+            </p>
+            <p class="footer-version">v2.0</p>
+        </footer>
+
     </div>
+
+    <!-- MODAL JOUEUR -->
+    <div id="modal" class="modal" data-open="false" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="mb-5 flex items-start justify-between gap-4">
+                <div>
+                    <p id="modal-eyebrow" class="eyebrow">Nouveau joueur</p>
+                    <h2 id="modal-title" class="font-display text-[2rem] leading-none tracking-wide">Ajouter un joueur</h2>
+                </div>
+                <button type="button" id="fermer" class="btn-icon" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="form-preview" class="form-preview" style="--role:#c9c9c9">
+                <span id="preview-number" class="preview-jersey">00</span>
+                <div class="min-w-0">
+                    <p id="preview-name" class="truncate text-sm font-semibold text-white">Nom du joueur</p>
+                    <p id="preview-role" class="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-400">Milieu</p>
+                </div>
+            </div>
+
+            <form id="form-joueur" novalidate class="mt-5 space-y-4">
+                <div>
+                    <label for="nom" class="field-label">Nom complet</label>
+                    <input type="text" id="nom" name="nom" class="input" maxlength="32" placeholder="Ex. Sofiane Amrani" autocomplete="off" spellcheck="false">
+                    <p id="err-nom" class="field-error" hidden></p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="poste" class="field-label">Poste</label>
+                        <div class="select-wrap">
+                            <select id="poste" name="poste" class="select">
+                                <option value="">Choisir un poste</option>
+                                <option value="GB">Gardien</option>
+                                <option value="DEF">Défenseur</option>
+                                <option value="MIL">Milieu</option>
+                                <option value="ATT">Attaquant</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="numero" class="field-label">Numéro</label>
+                        <input type="number" id="numero" name="numero" class="input" min="1" max="99" inputmode="numeric" placeholder="10">
+                        <p id="err-numero" class="field-error" hidden></p>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="annuler" class="btn btn-ghost">Annuler</button>
+                    <button type="submit" class="btn btn-primary flex-1">
+                        <span id="submit-label">Ajouter le joueur</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div id="confirm-modal" class="modal" data-open="false" aria-hidden="true">
+        <div class="modal-backdrop" data-close-confirm></div>
+        <div class="modal-card modal-card-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+            <div class="confirm-icon" id="confirm-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 9v4m0 4h.01M10.3 3.9 2.6 17.2a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h2 id="confirm-title" class="font-display text-[1.7rem] leading-none tracking-wide">Êtes-vous sûr ?</h2>
+            <p id="confirm-message" class="mt-2 text-sm leading-relaxed text-neutral-400"></p>
+            <div class="modal-actions mt-5">
+                <button type="button" id="confirm-cancel" class="btn btn-ghost">Annuler</button>
+                <button type="button" id="confirm-ok" class="btn btn-primary flex-1">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toasts" class="toast-stack" role="status" aria-live="polite" aria-atomic="false"></div>
 
 </body>
 
